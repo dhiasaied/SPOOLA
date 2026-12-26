@@ -1,0 +1,41 @@
+:host { display: block; position: relative; z-index: 1; }
+.top { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 16px clamp(16px, 2.4vw, 36px); pointer-events: none; }
+.top > * { pointer-events: auto; }
+.brand { display: grid; place-items: center; width: 48px; height: 48px; margin-right: auto; border-radius: 14px; background: var(--solid); color: var(--on-solid); }
+.top .icon-btn { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.top .btn { min-height: 44px; }
+
+main { touch-action: pan-y; }
+section { position: relative; min-height: 165vh; }
+.hero { min-height: 118vh; }
+.last { min-height: 100vh; min-height: 100svh; }
+.free { position: absolute; }
+h2 { font-size: clamp(38px, 5.3vw, 88px); line-height: .98; letter-spacing: -.045em; font-weight: 720; }
+.copy p { max-width: 30em; color: var(--soft); font-size: clamp(17px, 1.35vw, 21px); text-wrap: pretty; }
+
+.hero .copy { position: absolute; left: 50%; top: 50vh; top: 50svh; width: min(440px, calc(100vw - 32px)); transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 10px; text-align: center; }
+h1 { font-size: clamp(40px, 4.2vw, 60px); line-height: 1; letter-spacing: -.045em; font-weight: 740; }
+form { display: grid; gap: 8px; width: 100%; margin-top: 14px; }
+input { width: 100%; height: 56px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: 17px; outline: none; transition: box-shadow .2s, background-color .4s; }
+input:focus { box-shadow: inset 0 0 0 2px var(--text); }
+input::placeholder { color: var(--soft); opacity: 1; }
+form .btn { min-height: 56px; border-radius: 14px; font-size: 17px; }
+
+section:not(.hero, .last) .copy { position: sticky; top: 0; display: grid; align-content: center; gap: 20px; height: 100vh; padding: 0 clamp(20px, 5vw, 84px); }
+.left .copy, .right .copy { width: 50%; }
+.right .copy { margin-left: 50%; }
+.left .free { left: 50%; right: 4%; top: 0; height: 100vh; }
+.right .free { left: 4%; right: 52%; top: 0; height: 100vh; }
+section.low .copy { align-content: end; padding-bottom: 11vh; }
+.low h2 { max-width: 12em; }
+.low .free { left: 0; right: 0; top: 0; height: 64vh; }
+.last .copy { display: grid; justify-items: center; gap: 24px; padding: 13vh 20px 0; text-align: center; }
+.last sp-dye-picker { display: flex; justify-content: center; }
+.last .free { left: 7%; right: 7%; bottom: 4%; top: 48%; }
+
+@media (max-width: 860px) {
+  section.left .copy, section.right .copy { width: 100%; margin: 0; align-content: end; padding-bottom: 10vh; gap: 14px; }
+  .left .free, .right .free { left: 5%; right: 5%; top: 9vh; height: 50vh; }
+  .last .copy { padding-top: 96px; gap: 18px; }
+  .last .free { left: 4%; right: 4%; top: 54%; bottom: 3%; }
+}

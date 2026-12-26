@@ -1,0 +1,59 @@
+<header class="top" data-solid>
+  <a class="brand" routerLink="/" aria-label="SPOOLA"><sp-mark /></a>
+  <button class="icon-btn" [attr.aria-label]="feed.theme() === 'dark' ? 'Light mode' : 'Dark mode'" (click)="feed.toggleTheme()"><sp-icon [name]="feed.theme() === 'dark' ? 'sun' : 'moon'" /></button>
+  <a class="btn small" routerLink="/feed">Open the feed</a>
+</header>
+
+<main data-air>
+  <section class="hero" data-chapter>
+    <div class="copy">
+      <h1>Pull a SPOOLA.</h1>
+      <p>Spoola is a feed made of ribbon. Grab one, or print your own.</p>
+      <form (submit)="send($event)" data-solid>
+        <label><span class="sr">Your first post</span><input #field maxlength="80" placeholder="Type here and watch it print" autocomplete="off" (input)="text.set(field.value)" /></label>
+        <button class="btn">Post it</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="low" data-chapter>
+    <div class="free" data-free></div>
+    <div class="copy">
+      <h2 data-in>One post, one ribbon.</h2>
+      <p data-in>Up to 280 characters, printed as you type. No headline, no formatting, no second page.</p>
+    </div>
+  </section>
+
+  <section class="left" data-chapter>
+    <div class="free" data-free></div>
+    <div class="copy">
+      <h2 data-in>What you say winds on to your spool.</h2>
+      <p data-in>Your profile is a real object. The more you post, the fuller it gets.</p>
+    </div>
+  </section>
+
+  <section class="right" data-chapter>
+    <div class="free" data-free></div>
+    <div class="copy">
+      <h2 data-in>Replies plait in.</h2>
+      <p data-in>Each answer loops around the post that started it, so you can always see who is holding on to what.</p>
+    </div>
+  </section>
+
+  <section class="left" data-chapter>
+    <div class="free" data-free></div>
+    <div class="copy">
+      <h2 data-in>Enough SPOOLA makes cloth.</h2>
+      <p data-in>Everyone keeps their own colour. Together they hold weight.</p>
+    </div>
+  </section>
+
+  <section class="last" data-chapter>
+    <div class="free" data-free></div>
+    <div class="copy">
+      <h2 data-in>Pick your dye.</h2>
+      <div data-in><sp-dye-picker /></div>
+      <a data-in class="btn" routerLink="/feed">Open the feed</a>
+    </div>
+  </section>
+</main>
